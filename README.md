@@ -114,6 +114,31 @@ docker run --rm --network none --entrypoint python -e PYTHONPATH=/app \
 
 후자는 실제 SDK를 사용해 NIM/GPT structured output 요청·응답과 NIM/OpenAI의 passage/query 임베딩 요청을 검사하되 HTTP 응답을 모의한다. 이미지의 NVIDIA SDK는 Nemotron 3.5의 기능 메타데이터를 모른다는 경고를 낸다. 실제 API 인증, 모델 가용성과 기능 지원, 자동 생성 정확도, 실 CRM 데이터 성능은 검증하지 않았다.
 
+## 내장 스킬: session-context
+
+이 PoC의 직접 실행은 에이전트 세션이 스키마를 읽고 모델과 SQL을 작성한 결과다. 에이전트가 한 일을 나중에 확인하려면 요약이 아니라 세션 원본 기록에서 무엇을 요청했고, 무엇을 실행했고, 무엇을 실제로 검증했는지를 되짚어야 한다. 그때 쓰는 스킬 `session-context`를 이 저장소에 함께 넣었다. 스킬의 지시문은 [skills/session-context/SKILL.md](skills/session-context/SKILL.md)에 있다.
+
+- Codex 세션 기록(`$CODEX_HOME/sessions`)과 Claude Code 대화 기록(`~/.claude/projects`)의 JSONL을 읽는다. 줄마다 형식을 판별하므로 두 종류를 한 번에 넣어도 된다.
+- 검색어, 기간, 기록 종류(사용자 발화, 도구 호출, 도구 출력 등)로 좁혀 일치한 기록과 앞뒤 문맥만 Markdown으로 뽑는다.
+- 뽑은 기록마다 원본 파일, 줄 번호, 시각을 남긴다. 원본 파일은 고치지 않는다.
+- Python 표준 라이브러리만 쓴다.
+
+```bash
+python3 skills/session-context/scripts/session_context.py --self-test
+python3 skills/session-context/scripts/session_context.py \
+  --query "auto ontology" --match-label user --match-label assistant \
+  --since 2026-11-01 --context 2 --output /tmp/session-context.md
+```
+
+Claude Code에서는 플러그인으로 설치한다.
+
+```text
+/plugin marketplace add thuygom/GomAutoOntology
+/plugin install gom-auto-ontology@gom-auto-ontology
+```
+
+**주의.** 세션 기록에는 소스 코드, 내부 경로, 고객 자료, 접속 정보가 그대로 들어 있다. 스크립트는 이름이 붙은 비밀값(`api_key=`, `password=`, `token=` 등), Bearer 토큰, 개인 키 블록을 가린다. 이름 없이 적힌 토큰, DB 접속 문자열, 개인정보는 가리지 못한다. 결과 파일은 원본 세션과 같은 등급으로 다루고, 공유하기 전에 직접 읽어 확인한다. `--show-secrets`는 가림을 끈다. 도구 호출 기록은 시도했다는 증거이고 성공했다는 증거가 아니므로, 그 출력이나 현재 상태로 다시 확인한다.
+
 ## 감사와 출처
 
-이 PoC는 [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)(Apache-2.0) 위에서 동작합니다. 의미 카탈로그, 모델 가져오기·내보내기, 그래프 API는 모두 NVIDIA가 만든 기능이며, 이 저장소는 그것을 PostgreSQL 합성 예제에 연결하고 OpenAI 호환 설정 두 곳을 보정한 실험입니다. 공개해 주신 NVIDIA 팀에 감사드립니다. NVIDIA의 제품이나 NVIDIA가 보증하는 배포판이 아닙니다. 구성 요소별 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)에 있습니다.
+이 PoC는 [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)(Apache-2.0) 위에서 동작한다. 의미 카탈로그, 모델 가져오기·내보내기, 그래프 API는 모두 NVIDIA가 만든 기능이다. 이 저장소는 그것을 PostgreSQL 합성 예제에 연결하고 OpenAI 호환 설정 두 곳을 보정한 실험이다. 공개해 준 NVIDIA 팀에 감사한다. NVIDIA의 제품이나 NVIDIA가 보증하는 배포판이 아니다. 구성 요소별 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)에 있다.

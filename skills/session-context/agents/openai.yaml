@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Context"
+  short_description: "Build focused context from Codex and Claude Code session JSONL"
+  default_prompt: "Use $session-context to build focused context from my Codex and Claude Code session JSONL files."

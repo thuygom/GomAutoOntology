@@ -1,0 +1,24 @@
+{
+  "name": "gom-auto-ontology",
+  "owner": {
+    "name": "thuygom",
+    "url": "https://github.com/thuygom"
+  },
+  "metadata": {
+    "description": "Marketplace hosting the skills bundled with GomAutoOntology."
+  },
+  "plugins": [
+    {
+      "name": "gom-auto-ontology",
+      "description": "Trace what an agent session actually did: extracts focused, source-linked context from Codex and Claude Code session logs. Bundled with the GomAutoOntology PoC.",
+      "version": "0.1.0",
+      "author": {
+        "name": "thuygom",
+        "url": "https://github.com/thuygom"
+      },
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/thuygom/GomAutoOntology"
+    }
+  ]
+}
