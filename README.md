@@ -142,3 +142,7 @@ Claude Code에서는 플러그인으로 설치한다.
 ## 감사와 출처
 
 이 PoC는 [NVIDIA Auto Ontology](https://github.com/NVIDIA/auto-ontology)(Apache-2.0) 위에서 동작한다. 의미 카탈로그, 모델 가져오기·내보내기, 그래프 API는 모두 NVIDIA가 만든 기능이다. 이 저장소는 그것을 PostgreSQL 합성 예제에 연결하고 OpenAI 호환 설정 두 곳을 보정한 실험이다. 공개해 준 NVIDIA 팀에 감사한다. NVIDIA의 제품이나 NVIDIA가 보증하는 배포판이 아니다. 구성 요소별 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)에 있다.
+
+## 라이선스
+
+이 저장소의 자체 코드와 문서, 내장 스킬은 [MIT](LICENSE)다. NVIDIA Auto Ontology(Apache-2.0)를 비롯해 컨테이너에 들어 있는 구성 요소는 각 원저작자의 라이선스를 따른다. 이 저장소는 NVIDIA의 소스나 이미지를 담지 않으며, 공식 이미지를 받아 `docker/enable-openai.py`의 보정 두 군데만 적용한다. 구성 요소별 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)에 있다.

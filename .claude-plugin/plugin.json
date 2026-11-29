@@ -8,6 +8,7 @@
   },
   "homepage": "https://github.com/thuygom/GomAutoOntology",
   "repository": "https://github.com/thuygom/GomAutoOntology",
+  "license": "MIT",
   "keywords": [
     "session context",
     "codex",
