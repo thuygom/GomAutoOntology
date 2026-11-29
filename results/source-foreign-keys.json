@@ -1,0 +1,20 @@
+[
+  {
+    "source_table": "order_items",
+    "source_column": "order_id",
+    "target_table": "orders",
+    "target_column": "order_id"
+  },
+  {
+    "source_table": "order_items",
+    "source_column": "product_id",
+    "target_table": "products",
+    "target_column": "product_id"
+  },
+  {
+    "source_table": "orders",
+    "source_column": "customer_id",
+    "target_table": "customers",
+    "target_column": "customer_id"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "d360bff8-a143-41eb-a869-9b6754d0f79b",
+        "name": "Customer",
+        "description": "고객. customer_id로 식별하며 주문이 없는 고객도 모집단에 포함한다. region은 고객 소재지로 배송지와 같다고 가정하지 않는다.",
+        "synonyms": [],
+        "zones": [],
+        "relationship_count": 1,
+        "column_attributes_count": 3,
+        "sql_attributes_count": 0
+      },
+      {
+        "id": "e6be51e4-300f-48cd-b897-0417a2d976cc",
+        "name": "Order",
+        "description": "주문. order_id로 식별한다. customer_id는 고객을 참조하는 N:1 관계다. 매출 집계는 status=PAID만 포함하며 ordered_on이 시간 기준이다. 품목 조인 뒤 주문 수는 COUNT(DISTINCT order_id)로 계산한다.",
+        "synonyms": [],
+        "zones": [],
+        "relationship_count": 2,
+        "column_attributes_count": 4,
+        "sql_attributes_count": 0
+      },
+      {
+        "id": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0",
+        "name": "OrderItem",
+        "description": "주문 품목. item_id가 행 식별자다. 주문·제품 각각 N:1 관계다. 순금액=quantity*unit_price-discount_amount(KRW). discount_amount는 행 전체 할인으로 수량을 다시 곱하지 않는다. PAID 주문의 순금액만 매출로 합산한다.",
+        "synonyms": [],
+        "zones": [],
+        "relationship_count": 2,
+        "column_attributes_count": 6,
+        "sql_attributes_count": 1
+      },
+      {
+        "id": "68394c27-cc64-4db0-888f-76210d78274d",
+        "name": "Product",
+        "description": "판매 제품. product_id로 식별한다. category는 LICENSE 또는 SERVICE이며 금액 단위는 KRW다.",
+        "synonyms": [],
+        "zones": [],
+        "relationship_count": 1,
+        "column_attributes_count": 3,
+        "sql_attributes_count": 0
+      }
+    ],
+    "links": [
+      {
+        "source": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0",
+        "target": "68394c27-cc64-4db0-888f-76210d78274d",
+        "relationship_types": [
+          "HAS_ATTRIBUTE",
+          "REPRESENTS",
+          "SEMANTIC_FK"
+        ]
+      },
+      {
+        "source": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0",
+        "target": "e6be51e4-300f-48cd-b897-0417a2d976cc",
+        "relationship_types": [
+          "HAS_ATTRIBUTE",
+          "REPRESENTS",
+          "SEMANTIC_FK"
+        ]
+      },
+      {
+        "source": "d360bff8-a143-41eb-a869-9b6754d0f79b",
+        "target": "e6be51e4-300f-48cd-b897-0417a2d976cc",
+        "relationship_types": [
+          "HAS_ATTRIBUTE",
+          "REPRESENTS",
+          "SEMANTIC_FK"
+        ]
+      }
+    ]
+  }
+}

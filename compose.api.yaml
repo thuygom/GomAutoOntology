@@ -1,0 +1,8 @@
+# Use a separate Compose project and volume so generated ontology can be evaluated
+# without replacing the Codex-authored baseline.
+services:
+  frontend:
+    ports: !override
+      - "127.0.0.1:19310:3000"
+    environment:
+      APP_URL: http://localhost:19310

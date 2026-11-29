@@ -1,0 +1,146 @@
+[
+  {
+    "table_name": "customers",
+    "column_name": "customer_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": true,
+    "table_description": "고객 한 행. 주문이 없는 고객도 포함한다. Customer grain.",
+    "description": ""
+  },
+  {
+    "table_name": "customers",
+    "column_name": "customer_name",
+    "type": "text",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "고객 한 행. 주문이 없는 고객도 포함한다. Customer grain.",
+    "description": ""
+  },
+  {
+    "table_name": "customers",
+    "column_name": "region",
+    "type": "text",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "고객 한 행. 주문이 없는 고객도 포함한다. Customer grain.",
+    "description": ""
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "item_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": true,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": ""
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "order_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": ""
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "product_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": ""
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "quantity",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": ""
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "unit_price",
+    "type": "numeric(12,2)",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": "KRW 단위 개당 가격."
+  },
+  {
+    "table_name": "order_items",
+    "column_name": "discount_amount",
+    "type": "numeric(12,2)",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+    "description": "KRW 단위 품목 행 전체 할인액. 수량을 다시 곱하지 않는다."
+  },
+  {
+    "table_name": "orders",
+    "column_name": "order_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": true,
+    "table_description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+    "description": ""
+  },
+  {
+    "table_name": "orders",
+    "column_name": "customer_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+    "description": ""
+  },
+  {
+    "table_name": "orders",
+    "column_name": "ordered_on",
+    "type": "date",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+    "description": "주문일. 월별 매출의 시간 기준."
+  },
+  {
+    "table_name": "orders",
+    "column_name": "status",
+    "type": "text",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+    "description": "PAID=결제완료, PENDING=결제대기, CANCELLED=취소. 매출은 PAID만 포함."
+  },
+  {
+    "table_name": "products",
+    "column_name": "product_id",
+    "type": "integer",
+    "is_nullable": false,
+    "is_primary": true,
+    "table_description": "제품 한 행. Product grain.",
+    "description": ""
+  },
+  {
+    "table_name": "products",
+    "column_name": "product_name",
+    "type": "text",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "제품 한 행. Product grain.",
+    "description": ""
+  },
+  {
+    "table_name": "products",
+    "column_name": "category",
+    "type": "text",
+    "is_nullable": false,
+    "is_primary": false,
+    "table_description": "제품 한 행. Product grain.",
+    "description": ""
+  }
+]

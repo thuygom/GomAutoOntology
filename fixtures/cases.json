@@ -1,0 +1,50 @@
+[
+  {
+    "id": "paid_revenue",
+    "question": "결제 완료된 주문의 할인 후 총매출은 얼마인가?",
+    "sql": "SELECT SUM(i.quantity*i.unit_price-i.discount_amount) AS revenue_krw FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.status='PAID'",
+    "expected": [{"revenue_krw": 73000}]
+  },
+  {
+    "id": "monthly_revenue",
+    "question": "주문일 기준 2026년 월별 결제 완료 매출은?",
+    "sql": "SELECT to_char(o.ordered_on, 'YYYY-MM') AS month, SUM(i.quantity*i.unit_price-i.discount_amount) AS revenue_krw FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.status='PAID' AND o.ordered_on >= DATE '2026-01-01' AND o.ordered_on < DATE '2027-01-01' GROUP BY 1 ORDER BY 1",
+    "expected": [{"month":"2026-01","revenue_krw":40000},{"month":"2026-02","revenue_krw":33000}]
+  },
+  {
+    "id": "customer_revenue_including_zero",
+    "question": "주문이 없는 고객도 0원으로 포함한 고객별 결제 완료 매출은?",
+    "sql": "SELECT c.customer_id, COALESCE(SUM(i.quantity*i.unit_price-i.discount_amount),0) AS revenue_krw FROM customers c LEFT JOIN orders o ON o.customer_id=c.customer_id AND o.status='PAID' LEFT JOIN order_items i ON i.order_id=o.order_id GROUP BY c.customer_id ORDER BY c.customer_id",
+    "expected": [{"customer_id":1,"revenue_krw":43000},{"customer_id":2,"revenue_krw":15000},{"customer_id":3,"revenue_krw":15000},{"customer_id":4,"revenue_krw":0}]
+  },
+  {
+    "id": "paid_order_count_after_join",
+    "question": "품목이 있는 결제 완료 주문은 몇 건인가? 품목 수와 구분하라.",
+    "sql": "SELECT COUNT(DISTINCT o.order_id) AS order_count FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.status='PAID'",
+    "expected": [{"order_count":4}]
+  },
+  {
+    "id": "product_revenue",
+    "question": "제품별 결제 완료 매출은?",
+    "sql": "SELECT p.product_id, SUM(i.quantity*i.unit_price-i.discount_amount) AS revenue_krw FROM products p JOIN order_items i ON i.product_id=p.product_id JOIN orders o ON o.order_id=i.order_id WHERE o.status='PAID' GROUP BY p.product_id ORDER BY p.product_id",
+    "expected": [{"product_id":1,"revenue_krw":39000},{"product_id":2,"revenue_krw":28000},{"product_id":3,"revenue_krw":6000}]
+  },
+  {
+    "id": "per_line_discount",
+    "question": "품목 9번의 수량 2개와 행 전체 할인 2,000원을 반영한 순금액은?",
+    "sql": "SELECT quantity*unit_price-discount_amount AS line_net_krw FROM order_items WHERE item_id=9",
+    "expected": [{"line_net_krw":8000}]
+  },
+  {
+    "id": "customers_without_orders",
+    "question": "한 번도 주문하지 않은 고객은?",
+    "sql": "SELECT c.customer_id, c.customer_name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.customer_id) ORDER BY c.customer_id",
+    "expected": [{"customer_id":4,"customer_name":"새싹회사"}]
+  },
+  {
+    "id": "empty_paid_month",
+    "question": "2026년 3월 결제 완료 매출은? 거래가 없으면 0원으로 표시하라.",
+    "sql": "SELECT COALESCE(SUM(i.quantity*i.unit_price-i.discount_amount),0) AS revenue_krw FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.status='PAID' AND o.ordered_on >= DATE '2026-03-01' AND o.ordered_on < DATE '2026-04-01'",
+    "expected": [{"revenue_krw":0}]
+  }
+]

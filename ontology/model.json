@@ -1,0 +1,505 @@
+{
+  "data_layer": {
+    "databases": [
+      {
+        "id": "gom_demo",
+        "dialect": "postgres",
+        "schemas": [
+          {
+            "id": "gom_demo.public",
+            "name": "public",
+            "database_name": "gom_demo",
+            "tables": [
+              {
+                "id": "gom_demo.public.customers",
+                "name": "customers",
+                "description": "고객 한 행. 주문이 없는 고객도 포함한다. Customer grain.",
+                "pk": [
+                  "customer_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "gom_demo.public.customers.customer_id",
+                    "name": "customer_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "gom_demo.public.customers.customer_name",
+                    "name": "customer_name",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "새싹회사",
+                      "도토리상사",
+                      "자작연구소",
+                      "삼나무서비스"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.customers.region",
+                    "name": "region",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "대전",
+                      "부산",
+                      "서울"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "gom_demo.public.products",
+                "name": "products",
+                "description": "제품 한 행. Product grain.",
+                "pk": [
+                  "product_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "gom_demo.public.products.product_id",
+                    "name": "product_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "gom_demo.public.products.product_name",
+                    "name": "product_name",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "Model Kit",
+                      "Support",
+                      "Training"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.products.category",
+                    "name": "category",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "LICENSE",
+                      "SERVICE"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "gom_demo.public.orders",
+                "name": "orders",
+                "description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+                "pk": [
+                  "order_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "gom_demo.public.orders.order_id",
+                    "name": "order_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1001,
+                      1002,
+                      1003,
+                      1004,
+                      1005,
+                      1006
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "gom_demo.public.orders.customer_id",
+                    "name": "customer_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.orders.ordered_on",
+                    "name": "ordered_on",
+                    "description": "주문일. 월별 매출의 시간 기준.",
+                    "type": "date",
+                    "sample_values": [
+                      "2026-01-05",
+                      "2026-01-15",
+                      "2026-01-20",
+                      "2026-02-01",
+                      "2026-02-08",
+                      "2026-02-10"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.orders.status",
+                    "name": "status",
+                    "description": "PAID=결제완료, PENDING=결제대기, CANCELLED=취소. 매출은 PAID만 포함.",
+                    "type": "text",
+                    "sample_values": [
+                      "CANCELLED",
+                      "PAID",
+                      "PENDING"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "gom_demo.public.order_items",
+                "name": "order_items",
+                "description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+                "pk": [
+                  "item_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "gom_demo.public.order_items.item_id",
+                    "name": "item_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "gom_demo.public.order_items.order_id",
+                    "name": "order_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1001,
+                      1002,
+                      1003,
+                      1004,
+                      1005,
+                      1006
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.order_items.product_id",
+                    "name": "product_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.order_items.quantity",
+                    "name": "quantity",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.order_items.unit_price",
+                    "name": "unit_price",
+                    "description": "KRW 단위 개당 가격.",
+                    "type": "numeric(12,2)",
+                    "sample_values": [
+                      3000.0,
+                      5000.0,
+                      10000.0
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "gom_demo.public.order_items.discount_amount",
+                    "name": "discount_amount",
+                    "description": "KRW 단위 품목 행 전체 할인액. 수량을 다시 곱하지 않는다.",
+                    "type": "numeric(12,2)",
+                    "sample_values": [
+                      0.0,
+                      1000.0,
+                      2000.0
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "foreign_keys": [
+      {
+        "source_column_id": "gom_demo.public.order_items.order_id",
+        "target_column_id": "gom_demo.public.orders.order_id"
+      },
+      {
+        "source_column_id": "gom_demo.public.order_items.product_id",
+        "target_column_id": "gom_demo.public.products.product_id"
+      },
+      {
+        "source_column_id": "gom_demo.public.orders.customer_id",
+        "target_column_id": "gom_demo.public.customers.customer_id"
+      }
+    ],
+    "joins": [
+      {
+        "source_table_id": "gom_demo.public.order_items",
+        "target_table_id": "gom_demo.public.orders",
+        "join_columns": [
+          {
+            "source": "order_id",
+            "target": "order_id"
+          }
+        ]
+      },
+      {
+        "source_table_id": "gom_demo.public.order_items",
+        "target_table_id": "gom_demo.public.products",
+        "join_columns": [
+          {
+            "source": "product_id",
+            "target": "product_id"
+          }
+        ]
+      },
+      {
+        "source_table_id": "gom_demo.public.orders",
+        "target_table_id": "gom_demo.public.customers",
+        "join_columns": [
+          {
+            "source": "customer_id",
+            "target": "customer_id"
+          }
+        ]
+      }
+    ]
+  },
+  "semantic_layer": {
+    "terms": [
+      {
+        "id": "term.customers",
+        "name": "Customer",
+        "description": "고객. customer_id로 식별하며 주문이 없는 고객도 모집단에 포함한다. region은 고객 소재지로 배송지와 같다고 가정하지 않는다.",
+        "represents": [
+          "gom_demo.public.customers"
+        ],
+        "columns_attributes": [
+          {
+            "id": "attr.customers.customer_id",
+            "name": "고객 ID",
+            "description": "고객 ID; customers.customer_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.customers.customer_id"
+          },
+          {
+            "id": "attr.customers.customer_name",
+            "name": "고객명",
+            "description": "고객명; customers.customer_name에 직접 대응한다.",
+            "column_id": "gom_demo.public.customers.customer_name"
+          },
+          {
+            "id": "attr.customers.region",
+            "name": "고객 소재지",
+            "description": "고객 소재지; customers.region에 직접 대응한다.",
+            "column_id": "gom_demo.public.customers.region"
+          }
+        ]
+      },
+      {
+        "id": "term.products",
+        "name": "Product",
+        "description": "판매 제품. product_id로 식별한다. category는 LICENSE 또는 SERVICE이며 금액 단위는 KRW다.",
+        "represents": [
+          "gom_demo.public.products"
+        ],
+        "columns_attributes": [
+          {
+            "id": "attr.products.product_id",
+            "name": "제품 ID",
+            "description": "제품 ID; products.product_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.products.product_id"
+          },
+          {
+            "id": "attr.products.product_name",
+            "name": "제품명",
+            "description": "제품명; products.product_name에 직접 대응한다.",
+            "column_id": "gom_demo.public.products.product_name"
+          },
+          {
+            "id": "attr.products.category",
+            "name": "제품 분류",
+            "description": "제품 분류; products.category에 직접 대응한다.",
+            "column_id": "gom_demo.public.products.category"
+          }
+        ]
+      },
+      {
+        "id": "term.orders",
+        "name": "Order",
+        "description": "주문. order_id로 식별한다. customer_id는 고객을 참조하는 N:1 관계다. 매출 집계는 status=PAID만 포함하며 ordered_on이 시간 기준이다. 품목 조인 뒤 주문 수는 COUNT(DISTINCT order_id)로 계산한다.",
+        "represents": [
+          "gom_demo.public.orders"
+        ],
+        "columns_attributes": [
+          {
+            "id": "attr.orders.order_id",
+            "name": "주문 ID",
+            "description": "주문 ID; orders.order_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.orders.order_id"
+          },
+          {
+            "id": "attr.orders.customer_id",
+            "name": "고객 ID",
+            "description": "고객 ID; orders.customer_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.orders.customer_id"
+          },
+          {
+            "id": "attr.orders.ordered_on",
+            "name": "주문일",
+            "description": "주문일. 월별 매출의 시간 기준.",
+            "column_id": "gom_demo.public.orders.ordered_on"
+          },
+          {
+            "id": "attr.orders.status",
+            "name": "주문 상태",
+            "description": "PAID=결제완료, PENDING=결제대기, CANCELLED=취소. 매출은 PAID만 포함.",
+            "column_id": "gom_demo.public.orders.status"
+          }
+        ]
+      },
+      {
+        "id": "term.order_items",
+        "name": "OrderItem",
+        "description": "주문 품목. item_id가 행 식별자다. 주문·제품 각각 N:1 관계다. 순금액=quantity*unit_price-discount_amount(KRW). discount_amount는 행 전체 할인으로 수량을 다시 곱하지 않는다. PAID 주문의 순금액만 매출로 합산한다.",
+        "represents": [
+          "gom_demo.public.order_items"
+        ],
+        "columns_attributes": [
+          {
+            "id": "attr.order_items.item_id",
+            "name": "품목 ID",
+            "description": "품목 ID; order_items.item_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.order_items.item_id"
+          },
+          {
+            "id": "attr.order_items.order_id",
+            "name": "주문 ID",
+            "description": "주문 ID; order_items.order_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.order_items.order_id"
+          },
+          {
+            "id": "attr.order_items.product_id",
+            "name": "제품 ID",
+            "description": "제품 ID; order_items.product_id에 직접 대응한다.",
+            "column_id": "gom_demo.public.order_items.product_id"
+          },
+          {
+            "id": "attr.order_items.quantity",
+            "name": "수량",
+            "description": "수량; order_items.quantity에 직접 대응한다.",
+            "column_id": "gom_demo.public.order_items.quantity"
+          },
+          {
+            "id": "attr.order_items.unit_price",
+            "name": "개당 단가 (KRW)",
+            "description": "KRW 단위 개당 가격.",
+            "column_id": "gom_demo.public.order_items.unit_price"
+          },
+          {
+            "id": "attr.order_items.discount_amount",
+            "name": "행 전체 할인액 (KRW)",
+            "description": "KRW 단위 품목 행 전체 할인액. 수량을 다시 곱하지 않는다.",
+            "column_id": "gom_demo.public.order_items.discount_amount"
+          }
+        ]
+      }
+    ],
+    "semantic_fks": [
+      {
+        "column_attribute_id": "attr.order_items.order_id",
+        "column_id": "gom_demo.public.orders.order_id"
+      },
+      {
+        "column_attribute_id": "attr.order_items.product_id",
+        "column_id": "gom_demo.public.products.product_id"
+      },
+      {
+        "column_attribute_id": "attr.orders.customer_id",
+        "column_id": "gom_demo.public.customers.customer_id"
+      }
+    ],
+    "sql_attributes": {
+      "manual": [
+        {
+          "id": "metric.line_net_krw",
+          "name": "LineNetKRW",
+          "description": "품목 한 행의 할인 후 순금액(KRW). quantity*unit_price-discount_amount. 고객·제품·시간으로 합산 가능하나 매출은 PAID 주문만 포함한다. 할인액에 수량을 다시 곱하지 않는다.",
+          "sql": "SELECT i.quantity * i.unit_price - i.discount_amount AS line_net_krw FROM public.order_items AS i",
+          "sql_column_is": [
+            "gom_demo.public.order_items.quantity",
+            "gom_demo.public.order_items.unit_price",
+            "gom_demo.public.order_items.discount_amount"
+          ],
+          "term_id": "term.order_items"
+        }
+      ],
+      "table": [],
+      "sql": [],
+      "bridge_table": []
+    },
+    "custom_analyses": []
+  },
+  "zones": []
+}

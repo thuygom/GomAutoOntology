@@ -1,0 +1,505 @@
+{
+  "data_layer": {
+    "databases": [
+      {
+        "id": "e0908fca-f23d-4ac2-953d-3f67f76115de",
+        "dialect": "postgres",
+        "schemas": [
+          {
+            "id": "18036988-61b3-4b4f-b93c-db4c16ca25e5",
+            "name": "public",
+            "database_name": "gom_demo",
+            "tables": [
+              {
+                "id": "3a568b7c-9713-4aff-ac37-06b655773255",
+                "name": "customers",
+                "description": "고객 한 행. 주문이 없는 고객도 포함한다. Customer grain.",
+                "pk": [
+                  "customer_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "eb97efa0-f4d2-4087-b191-1e2505349711",
+                    "name": "customer_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "ed8b8028-a240-4a34-84a5-dc0e426f4d69",
+                    "name": "customer_name",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "새싹회사",
+                      "도토리상사",
+                      "자작연구소",
+                      "삼나무서비스"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "d88b343a-e0da-4e5d-8071-1d5bf9ebb885",
+                    "name": "region",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "대전",
+                      "부산",
+                      "서울"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "56ec5ea8-dacf-4f25-8b8e-f73d79d9b16e",
+                "name": "order_items",
+                "description": "주문 품목 한 행. 순금액(KRW)=quantity*unit_price-discount_amount. 할인액은 행 전체 금액.",
+                "pk": [
+                  "item_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "8f08c055-05fb-426a-94da-2e9e4adc5fb8",
+                    "name": "item_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "9dd1e37b-d429-4c2f-9566-de9ca0b1207f",
+                    "name": "order_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1001,
+                      1002,
+                      1003,
+                      1004,
+                      1005,
+                      1006
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "210b9429-97b0-4cd0-957e-9aca3be277ef",
+                    "name": "product_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "23ac6c3f-299b-40d8-9933-8ce06ffd140b",
+                    "name": "quantity",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "9df99791-5b66-44ec-ab5d-7fdc4d763923",
+                    "name": "unit_price",
+                    "description": "KRW 단위 개당 가격.",
+                    "type": "numeric(12,2)",
+                    "sample_values": [
+                      3000.0,
+                      5000.0,
+                      10000.0
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "31e50067-9387-4a97-992b-5912e51d317a",
+                    "name": "discount_amount",
+                    "description": "KRW 단위 품목 행 전체 할인액. 수량을 다시 곱하지 않는다.",
+                    "type": "numeric(12,2)",
+                    "sample_values": [
+                      0.0,
+                      1000.0,
+                      2000.0
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "1856777a-c992-4caf-a679-f0f1876096d4",
+                "name": "orders",
+                "description": "주문 한 행. 매출은 PAID 주문만 포함하고 ordered_on으로 기간을 정한다.",
+                "pk": [
+                  "order_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "ba492d2f-4a5c-4977-a129-14181c0d726b",
+                    "name": "order_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1001,
+                      1002,
+                      1003,
+                      1004,
+                      1005,
+                      1006
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "475d668c-d41c-4f05-903e-3efbbaea9e1e",
+                    "name": "customer_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "4d4b66ae-8007-493a-a551-8091cbcf3677",
+                    "name": "ordered_on",
+                    "description": "주문일. 월별 매출의 시간 기준.",
+                    "type": "date",
+                    "sample_values": [
+                      "2026-01-05",
+                      "2026-01-15",
+                      "2026-01-20",
+                      "2026-02-01",
+                      "2026-02-08",
+                      "2026-02-10"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "d2933c29-ca1f-43aa-8eea-32e8a673cf39",
+                    "name": "status",
+                    "description": "PAID=결제완료, PENDING=결제대기, CANCELLED=취소. 매출은 PAID만 포함.",
+                    "type": "text",
+                    "sample_values": [
+                      "CANCELLED",
+                      "PAID",
+                      "PENDING"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              },
+              {
+                "id": "3d77defa-83c4-4fa2-8b76-4fbaf29750cf",
+                "name": "products",
+                "description": "제품 한 행. Product grain.",
+                "pk": [
+                  "product_id"
+                ],
+                "type": "table",
+                "columns": [
+                  {
+                    "id": "b273b032-f14e-4660-97b7-a1ebcff8b5e9",
+                    "name": "product_id",
+                    "description": "",
+                    "type": "integer",
+                    "sample_values": [
+                      1,
+                      2,
+                      3
+                    ],
+                    "is_nullable": false,
+                    "is_unique": true
+                  },
+                  {
+                    "id": "615e104c-483e-4eb2-b287-36b189c111fd",
+                    "name": "product_name",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "Model Kit",
+                      "Support",
+                      "Training"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  },
+                  {
+                    "id": "09006d14-d953-4a04-9b80-dcee01d86bf8",
+                    "name": "category",
+                    "description": "",
+                    "type": "text",
+                    "sample_values": [
+                      "LICENSE",
+                      "SERVICE"
+                    ],
+                    "is_nullable": false,
+                    "is_unique": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "foreign_keys": [
+      {
+        "source_column_id": "9dd1e37b-d429-4c2f-9566-de9ca0b1207f",
+        "target_column_id": "ba492d2f-4a5c-4977-a129-14181c0d726b"
+      },
+      {
+        "source_column_id": "210b9429-97b0-4cd0-957e-9aca3be277ef",
+        "target_column_id": "b273b032-f14e-4660-97b7-a1ebcff8b5e9"
+      },
+      {
+        "source_column_id": "475d668c-d41c-4f05-903e-3efbbaea9e1e",
+        "target_column_id": "eb97efa0-f4d2-4087-b191-1e2505349711"
+      }
+    ],
+    "joins": [
+      {
+        "source_table_id": "56ec5ea8-dacf-4f25-8b8e-f73d79d9b16e",
+        "target_table_id": "3d77defa-83c4-4fa2-8b76-4fbaf29750cf",
+        "join_columns": [
+          {
+            "source": "product_id",
+            "target": "product_id"
+          }
+        ]
+      },
+      {
+        "source_table_id": "1856777a-c992-4caf-a679-f0f1876096d4",
+        "target_table_id": "3a568b7c-9713-4aff-ac37-06b655773255",
+        "join_columns": [
+          {
+            "source": "customer_id",
+            "target": "customer_id"
+          }
+        ]
+      },
+      {
+        "source_table_id": "56ec5ea8-dacf-4f25-8b8e-f73d79d9b16e",
+        "target_table_id": "1856777a-c992-4caf-a679-f0f1876096d4",
+        "join_columns": [
+          {
+            "source": "order_id",
+            "target": "order_id"
+          }
+        ]
+      }
+    ]
+  },
+  "semantic_layer": {
+    "terms": [
+      {
+        "id": "d360bff8-a143-41eb-a869-9b6754d0f79b",
+        "name": "Customer",
+        "description": "고객. customer_id로 식별하며 주문이 없는 고객도 모집단에 포함한다. region은 고객 소재지로 배송지와 같다고 가정하지 않는다.",
+        "represents": [
+          "3a568b7c-9713-4aff-ac37-06b655773255"
+        ],
+        "columns_attributes": [
+          {
+            "id": "1fa4ba32-91fe-4377-8a3a-dfd44be21d28",
+            "name": "고객 소재지",
+            "description": "고객 소재지; customers.region에 직접 대응한다.",
+            "column_id": "d88b343a-e0da-4e5d-8071-1d5bf9ebb885"
+          },
+          {
+            "id": "2362a328-148e-4ab9-8f1e-90100e4b628c",
+            "name": "고객명",
+            "description": "고객명; customers.customer_name에 직접 대응한다.",
+            "column_id": "ed8b8028-a240-4a34-84a5-dc0e426f4d69"
+          },
+          {
+            "id": "b67ad156-24c4-4d19-b6db-41a71bbab672",
+            "name": "고객 ID",
+            "description": "고객 ID; customers.customer_id에 직접 대응한다.",
+            "column_id": "eb97efa0-f4d2-4087-b191-1e2505349711"
+          }
+        ]
+      },
+      {
+        "id": "e6be51e4-300f-48cd-b897-0417a2d976cc",
+        "name": "Order",
+        "description": "주문. order_id로 식별한다. customer_id는 고객을 참조하는 N:1 관계다. 매출 집계는 status=PAID만 포함하며 ordered_on이 시간 기준이다. 품목 조인 뒤 주문 수는 COUNT(DISTINCT order_id)로 계산한다.",
+        "represents": [
+          "1856777a-c992-4caf-a679-f0f1876096d4"
+        ],
+        "columns_attributes": [
+          {
+            "id": "2cab7b49-61db-446f-87da-ad37568bc534",
+            "name": "고객 ID",
+            "description": "고객 ID; orders.customer_id에 직접 대응한다.",
+            "column_id": "475d668c-d41c-4f05-903e-3efbbaea9e1e"
+          },
+          {
+            "id": "6d57449d-6a31-4634-a7d9-13393396e175",
+            "name": "주문 상태",
+            "description": "PAID=결제완료, PENDING=결제대기, CANCELLED=취소. 매출은 PAID만 포함.",
+            "column_id": "d2933c29-ca1f-43aa-8eea-32e8a673cf39"
+          },
+          {
+            "id": "d43b9403-719a-434c-88d4-fcc73ea28f42",
+            "name": "주문 ID",
+            "description": "주문 ID; orders.order_id에 직접 대응한다.",
+            "column_id": "ba492d2f-4a5c-4977-a129-14181c0d726b"
+          },
+          {
+            "id": "e38a84fb-1e77-4a03-9749-6d0f5aca8159",
+            "name": "주문일",
+            "description": "주문일. 월별 매출의 시간 기준.",
+            "column_id": "4d4b66ae-8007-493a-a551-8091cbcf3677"
+          }
+        ]
+      },
+      {
+        "id": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0",
+        "name": "OrderItem",
+        "description": "주문 품목. item_id가 행 식별자다. 주문·제품 각각 N:1 관계다. 순금액=quantity*unit_price-discount_amount(KRW). discount_amount는 행 전체 할인으로 수량을 다시 곱하지 않는다. PAID 주문의 순금액만 매출로 합산한다.",
+        "represents": [
+          "56ec5ea8-dacf-4f25-8b8e-f73d79d9b16e"
+        ],
+        "columns_attributes": [
+          {
+            "id": "25fe4435-85f2-4270-82a1-5bea4f06ed7a",
+            "name": "행 전체 할인액 (KRW)",
+            "description": "KRW 단위 품목 행 전체 할인액. 수량을 다시 곱하지 않는다.",
+            "column_id": "31e50067-9387-4a97-992b-5912e51d317a"
+          },
+          {
+            "id": "4ef464ae-a135-4f05-804e-b7f50659c2c4",
+            "name": "주문 ID",
+            "description": "주문 ID; order_items.order_id에 직접 대응한다.",
+            "column_id": "9dd1e37b-d429-4c2f-9566-de9ca0b1207f"
+          },
+          {
+            "id": "573f0c7a-b330-422f-93fb-869f1de15409",
+            "name": "개당 단가 (KRW)",
+            "description": "KRW 단위 개당 가격.",
+            "column_id": "9df99791-5b66-44ec-ab5d-7fdc4d763923"
+          },
+          {
+            "id": "77b64037-fb77-4c1f-b727-5d13242dfd75",
+            "name": "품목 ID",
+            "description": "품목 ID; order_items.item_id에 직접 대응한다.",
+            "column_id": "8f08c055-05fb-426a-94da-2e9e4adc5fb8"
+          },
+          {
+            "id": "bb3d9f1a-9549-4897-b6c6-720c8088ab40",
+            "name": "제품 ID",
+            "description": "제품 ID; order_items.product_id에 직접 대응한다.",
+            "column_id": "210b9429-97b0-4cd0-957e-9aca3be277ef"
+          },
+          {
+            "id": "dde6d303-e720-45f1-a909-ee17924baebf",
+            "name": "수량",
+            "description": "수량; order_items.quantity에 직접 대응한다.",
+            "column_id": "23ac6c3f-299b-40d8-9933-8ce06ffd140b"
+          }
+        ]
+      },
+      {
+        "id": "68394c27-cc64-4db0-888f-76210d78274d",
+        "name": "Product",
+        "description": "판매 제품. product_id로 식별한다. category는 LICENSE 또는 SERVICE이며 금액 단위는 KRW다.",
+        "represents": [
+          "3d77defa-83c4-4fa2-8b76-4fbaf29750cf"
+        ],
+        "columns_attributes": [
+          {
+            "id": "3b55a28c-aa6c-4e71-926d-248aeaa88c09",
+            "name": "제품 ID",
+            "description": "제품 ID; products.product_id에 직접 대응한다.",
+            "column_id": "b273b032-f14e-4660-97b7-a1ebcff8b5e9"
+          },
+          {
+            "id": "41718c61-c386-48a2-8c73-348c92c6321b",
+            "name": "제품명",
+            "description": "제품명; products.product_name에 직접 대응한다.",
+            "column_id": "615e104c-483e-4eb2-b287-36b189c111fd"
+          },
+          {
+            "id": "630f3782-e44c-4018-9759-44fc4cedf561",
+            "name": "제품 분류",
+            "description": "제품 분류; products.category에 직접 대응한다.",
+            "column_id": "09006d14-d953-4a04-9b80-dcee01d86bf8"
+          }
+        ]
+      }
+    ],
+    "semantic_fks": [
+      {
+        "column_attribute_id": "2cab7b49-61db-446f-87da-ad37568bc534",
+        "column_id": "eb97efa0-f4d2-4087-b191-1e2505349711"
+      },
+      {
+        "column_attribute_id": "bb3d9f1a-9549-4897-b6c6-720c8088ab40",
+        "column_id": "b273b032-f14e-4660-97b7-a1ebcff8b5e9"
+      },
+      {
+        "column_attribute_id": "4ef464ae-a135-4f05-804e-b7f50659c2c4",
+        "column_id": "ba492d2f-4a5c-4977-a129-14181c0d726b"
+      }
+    ],
+    "sql_attributes": {
+      "manual": [
+        {
+          "id": "e2f27151-0e98-4d5c-8c8d-8771acfc37b8",
+          "name": "LineNetKRW",
+          "description": "품목 한 행의 할인 후 순금액(KRW). quantity*unit_price-discount_amount. 고객·제품·시간으로 합산 가능하나 매출은 PAID 주문만 포함한다. 할인액에 수량을 다시 곱하지 않는다.",
+          "sql": "SELECT i.quantity * i.unit_price - i.discount_amount AS line_net_krw FROM public.order_items AS i",
+          "sql_column_is": [
+            "23ac6c3f-299b-40d8-9933-8ce06ffd140b",
+            "9df99791-5b66-44ec-ab5d-7fdc4d763923",
+            "31e50067-9387-4a97-992b-5912e51d317a"
+          ],
+          "term_id": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0"
+        }
+      ],
+      "table": [],
+      "sql": [],
+      "bridge_table": []
+    },
+    "custom_analyses": []
+  },
+  "zones": []
+}

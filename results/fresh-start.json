@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-11-05T03:18:28.236593+00:00",
+  "compose_project": "gom-auto-ontology-repro",
+  "all_services_healthy": true,
+  "admin_login": true,
+  "catalog_terms_before_import": 0,
+  "source_items": 9,
+  "pgvector_version": "0.8.7",
+  "ingestion_worker_started": false,
+  "model_api_calls": 0
+}

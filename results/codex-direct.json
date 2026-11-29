@@ -1,0 +1,162 @@
+{
+  "verified_at_utc": "2026-11-05T03:17:04.583254+00:00",
+  "mode": "codex-extension-authored; PostgreSQL execution; NVIDIA model import/readback",
+  "model_api_calls": 0,
+  "embedding_indexed": false,
+  "blind_model_benchmark": false,
+  "model_sha256": "11cd9026481c7aaab4f89ad5b7e66b6e5666ec19d569f648272feb575f432577",
+  "export_sha256": "df15149f8e3de817f31de7f101fefe013ac21653ccca35ad01cfef37655534e2",
+  "entity_id_mapping": {
+    "gom_demo": "e0908fca-f23d-4ac2-953d-3f67f76115de",
+    "gom_demo.public": "18036988-61b3-4b4f-b93c-db4c16ca25e5",
+    "gom_demo.public.customers": "3a568b7c-9713-4aff-ac37-06b655773255",
+    "gom_demo.public.customers.customer_id": "eb97efa0-f4d2-4087-b191-1e2505349711",
+    "gom_demo.public.customers.customer_name": "ed8b8028-a240-4a34-84a5-dc0e426f4d69",
+    "gom_demo.public.customers.region": "d88b343a-e0da-4e5d-8071-1d5bf9ebb885",
+    "gom_demo.public.products": "3d77defa-83c4-4fa2-8b76-4fbaf29750cf",
+    "gom_demo.public.products.product_id": "b273b032-f14e-4660-97b7-a1ebcff8b5e9",
+    "gom_demo.public.products.product_name": "615e104c-483e-4eb2-b287-36b189c111fd",
+    "gom_demo.public.products.category": "09006d14-d953-4a04-9b80-dcee01d86bf8",
+    "gom_demo.public.orders": "1856777a-c992-4caf-a679-f0f1876096d4",
+    "gom_demo.public.orders.order_id": "ba492d2f-4a5c-4977-a129-14181c0d726b",
+    "gom_demo.public.orders.customer_id": "475d668c-d41c-4f05-903e-3efbbaea9e1e",
+    "gom_demo.public.orders.ordered_on": "4d4b66ae-8007-493a-a551-8091cbcf3677",
+    "gom_demo.public.orders.status": "d2933c29-ca1f-43aa-8eea-32e8a673cf39",
+    "gom_demo.public.order_items": "56ec5ea8-dacf-4f25-8b8e-f73d79d9b16e",
+    "gom_demo.public.order_items.item_id": "8f08c055-05fb-426a-94da-2e9e4adc5fb8",
+    "gom_demo.public.order_items.order_id": "9dd1e37b-d429-4c2f-9566-de9ca0b1207f",
+    "gom_demo.public.order_items.product_id": "210b9429-97b0-4cd0-957e-9aca3be277ef",
+    "gom_demo.public.order_items.quantity": "23ac6c3f-299b-40d8-9933-8ce06ffd140b",
+    "gom_demo.public.order_items.unit_price": "9df99791-5b66-44ec-ab5d-7fdc4d763923",
+    "gom_demo.public.order_items.discount_amount": "31e50067-9387-4a97-992b-5912e51d317a",
+    "term.customers": "d360bff8-a143-41eb-a869-9b6754d0f79b",
+    "attr.customers.customer_id": "b67ad156-24c4-4d19-b6db-41a71bbab672",
+    "attr.customers.customer_name": "2362a328-148e-4ab9-8f1e-90100e4b628c",
+    "attr.customers.region": "1fa4ba32-91fe-4377-8a3a-dfd44be21d28",
+    "term.products": "68394c27-cc64-4db0-888f-76210d78274d",
+    "attr.products.product_id": "3b55a28c-aa6c-4e71-926d-248aeaa88c09",
+    "attr.products.product_name": "41718c61-c386-48a2-8c73-348c92c6321b",
+    "attr.products.category": "630f3782-e44c-4018-9759-44fc4cedf561",
+    "term.orders": "e6be51e4-300f-48cd-b897-0417a2d976cc",
+    "attr.orders.order_id": "d43b9403-719a-434c-88d4-fcc73ea28f42",
+    "attr.orders.customer_id": "2cab7b49-61db-446f-87da-ad37568bc534",
+    "attr.orders.ordered_on": "e38a84fb-1e77-4a03-9749-6d0f5aca8159",
+    "attr.orders.status": "6d57449d-6a31-4634-a7d9-13393396e175",
+    "term.order_items": "5e1900ff-3e23-43c3-88ae-8f0c7803a6a0",
+    "attr.order_items.item_id": "77b64037-fb77-4c1f-b727-5d13242dfd75",
+    "attr.order_items.order_id": "4ef464ae-a135-4f05-804e-b7f50659c2c4",
+    "attr.order_items.product_id": "bb3d9f1a-9549-4897-b6c6-720c8088ab40",
+    "attr.order_items.quantity": "dde6d303-e720-45f1-a909-ee17924baebf",
+    "attr.order_items.unit_price": "573f0c7a-b330-422f-93fb-869f1de15409",
+    "attr.order_items.discount_amount": "25fe4435-85f2-4270-82a1-5bea4f06ed7a",
+    "metric.line_net_krw": "e2f27151-0e98-4d5c-8c8d-8771acfc37b8"
+  },
+  "readback_matches": true,
+  "sql_cases": [
+    {
+      "id": "paid_revenue",
+      "passed": true,
+      "actual": [
+        {
+          "revenue_krw": 73000.0
+        }
+      ]
+    },
+    {
+      "id": "monthly_revenue",
+      "passed": true,
+      "actual": [
+        {
+          "month": "2026-01",
+          "revenue_krw": 40000.0
+        },
+        {
+          "month": "2026-02",
+          "revenue_krw": 33000.0
+        }
+      ]
+    },
+    {
+      "id": "customer_revenue_including_zero",
+      "passed": true,
+      "actual": [
+        {
+          "customer_id": 1,
+          "revenue_krw": 43000.0
+        },
+        {
+          "customer_id": 2,
+          "revenue_krw": 15000.0
+        },
+        {
+          "customer_id": 3,
+          "revenue_krw": 15000.0
+        },
+        {
+          "customer_id": 4,
+          "revenue_krw": 0
+        }
+      ]
+    },
+    {
+      "id": "paid_order_count_after_join",
+      "passed": true,
+      "actual": [
+        {
+          "order_count": 4
+        }
+      ]
+    },
+    {
+      "id": "product_revenue",
+      "passed": true,
+      "actual": [
+        {
+          "product_id": 1,
+          "revenue_krw": 39000.0
+        },
+        {
+          "product_id": 2,
+          "revenue_krw": 28000.0
+        },
+        {
+          "product_id": 3,
+          "revenue_krw": 6000.0
+        }
+      ]
+    },
+    {
+      "id": "per_line_discount",
+      "passed": true,
+      "actual": [
+        {
+          "line_net_krw": 8000.0
+        }
+      ]
+    },
+    {
+      "id": "customers_without_orders",
+      "passed": true,
+      "actual": [
+        {
+          "customer_id": 4,
+          "customer_name": "새싹회사"
+        }
+      ]
+    },
+    {
+      "id": "empty_paid_month",
+      "passed": true,
+      "actual": [
+        {
+          "revenue_krw": 0
+        }
+      ]
+    }
+  ],
+  "metric_validation": "passed",
+  "invalid_column_rejected": true,
+  "reader_write_rejected": true,
+  "reader_catalog_access_rejected": true,
+  "anonymous_export_rejected": true
+}

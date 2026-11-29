@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-05",
+  "host_unit_tests": {"passed": 5, "failed": 0, "command": "python3 -m unittest discover -s tests -p test_poc.py -v"},
+  "provider_contract_tests": {
+    "passed": 3,
+    "failed": 0,
+    "network": "none",
+    "http_responses": "mocked",
+    "covers": ["NIM model discovery and structured chat", "GPT structured chat", "OpenAI and NIM passage/query embedding payloads"],
+    "observed_warning": "Pinned NVIDIA SDK does not recognize Nemotron 3.5 capability metadata; live availability and capability remain unverified"
+  },
+  "postgresql_sql_cases": {"passed": 8, "failed": 0, "receipt": "codex-direct.json"},
+  "fresh_volume_start": {"passed": true, "receipt": "fresh-start.json"},
+  "live_provider_inference_tested": false
+}
